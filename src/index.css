@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  /* High contrast, trustworthy colors for MindMate */
+  --color-mind-blue: #0A558C;
+  --color-mind-bg: #FDFCF8;
+  --color-mind-green: #2D6A4F;
+  --color-mind-accent: #E63946;
+
+  /* Custom Font Sizes for readability */
+  --font-size-base: 1.25rem;
+  --font-size-lg: 1.5rem;
+  --font-size-xl: 2rem;
+  --font-size-2xl: 2.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-mind-bg text-gray-800 antialiased;
+    font-family: sans-serif;
+    font-size: 20px;
+  }
+
+  /* Accessible buttons */
+  button {
+    @apply active:scale-95 transition-transform duration-100 cursor-pointer;
+  }
+}
