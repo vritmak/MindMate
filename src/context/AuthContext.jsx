@@ -10,33 +10,46 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // 1. Watch for Login/Logout
+    let unsubscribeSnapshot = null;
+
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      // Clean up any previous listener if auth state changes
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+
       if (user) {
-        // 2. If logged in, set up a REAL-TIME listener for their profile
         const userRef = doc(db, "users", user.uid);
         
-        const unsubscribeSnapshot = onSnapshot(userRef, (docSnap) => {
-          if (docSnap.exists()) {
-            console.log("Real-time profile update:", docSnap.data());
-            // Combine Auth data with Database Profile data
-            setCurrentUser({ ...user, profile: docSnap.data() });
-          } else {
-            // User exists in Auth but not in Database yet
+        // Added error callback to prevent uncaught listener crashes
+        unsubscribeSnapshot = onSnapshot(
+          userRef,
+          (docSnap) => {
+            if (docSnap.exists()) {
+              setCurrentUser({ ...user, profile: docSnap.data() });
+            } else {
+              setCurrentUser(user);
+            }
+            setLoading(false);
+          },
+          (error) => {
+            console.warn("Firestore snapshot warning:", error.message);
+            // Still allow the user to be recognized as logged in even if firestore is catching up
             setCurrentUser(user);
+            setLoading(false);
           }
-          setLoading(false);
-        });
-
-        // Cleanup snapshot listener if user logs out
-        return () => unsubscribeSnapshot();
+        );
       } else {
         setCurrentUser(null);
         setLoading(false);
       }
     });
 
-    return () => unsubscribeAuth();
+    return () => {
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      unsubscribeAuth();
+    };
   }, []);
 
   return (

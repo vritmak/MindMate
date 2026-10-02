@@ -10,7 +10,8 @@ import {
   Sparkles, 
   ChevronRight,
   MessageCircle,
-  Pill
+  Pill,
+  Gamepad2
 } from 'lucide-react';
 
 // Import All Pages
@@ -26,6 +27,11 @@ import NewsDetail from './pages/NewsDetail';
 import Companion from './pages/Companion';
 import MedicationManager from './pages/MedicationManager';
 
+// Import Games
+import GameHub from './pages/GameHub';
+import MemoryMatch from './pages/games/MemoryMatch';
+import SnakesAndLadders from './pages/games/SnakesAndLadders';
+
 // Import Custom Components
 import MedicationAlert from './components/MedicationAlert';
 import EmergencyButton from './components/EmergencyButton';
@@ -35,7 +41,6 @@ const Home = () => {
   const { currentUser } = useAuth();
   const navigate = useNavigate();
 
-  // Personalization Logic: Priority 1: firstName, Priority 2: Full Name, Fallback: friend
   const displayName = currentUser?.profile?.firstName || 
                       currentUser?.profile?.name?.split(' ')[0] || 
                       "friend";
@@ -61,7 +66,7 @@ const Home = () => {
           Hello, {displayName}.
         </h1>
         <p className="text-2xl md:text-3xl text-gray-500 font-medium italic">
-          "What shall we do together today?"
+          "What shall we explore together today?"
         </p>
       </header>
 
@@ -79,7 +84,24 @@ const Home = () => {
           <div className="flex-1">
             <h2 className="text-5xl font-black text-gray-900 mb-2 font-serif">Talking Friend</h2>
             <p className="text-2xl text-gray-500 leading-relaxed font-medium">
-              Have a warm, voice-to-voice conversation with Mate, your AI friend.
+              Have a warm, voice-to-voice conversation with Mate, your AI companion.
+            </p>
+          </div>
+          <ChevronRight size={60} className="text-gray-200 hidden md:block" />
+        </button>
+
+        {/* MIND GAMES (Card Match + Snakes & Ladders) */}
+        <button 
+          onClick={() => navigate("/games")}
+          className="md:col-span-2 w-full bg-white p-10 rounded-[50px] shadow-2xl border-4 border-transparent hover:border-amber-500 transition-all flex flex-col md:flex-row items-center gap-10 text-left group border-b-[16px] border-amber-100"
+        >
+          <div className="bg-amber-500 p-8 rounded-[35px] text-white group-hover:scale-110 transition-transform shadow-lg">
+            <Gamepad2 size={70} />
+          </div>
+          <div className="flex-1">
+            <h2 className="text-5xl font-black text-gray-900 mb-2 font-serif">Mind Games</h2>
+            <p className="text-2xl text-gray-500 leading-relaxed font-medium">
+              Play Memory Card Match or roll the dice in classic Snakes &amp; Ladders with Mate!
             </p>
           </div>
           <ChevronRight size={60} className="text-gray-200 hidden md:block" />
@@ -96,7 +118,7 @@ const Home = () => {
           <div>
             <h2 className="text-4xl font-black text-gray-900 mb-2 font-serif">Tell Me a Story</h2>
             <p className="text-xl text-gray-500 font-medium leading-relaxed">
-              Vivid, long stories based on your career, hobbies, and favorite eras.
+              Personalized long stories based on your career, era, and hobbies.
             </p>
           </div>
         </button>
@@ -112,7 +134,7 @@ const Home = () => {
           <div>
             <h2 className="text-4xl font-black text-gray-900 mb-2 font-serif">Gentle Movement</h2>
             <p className="text-xl text-gray-500 font-medium leading-relaxed">
-              12 seated stretches designed for your comfort and strength.
+              12 seated stretches with large visuals and audio guidance.
             </p>
           </div>
         </button>
@@ -123,12 +145,12 @@ const Home = () => {
           className="w-full bg-white p-10 rounded-[50px] shadow-xl border-2 border-gray-100 hover:border-orange-500 transition-all flex flex-col items-center gap-6 text-center group border-b-[16px] border-orange-100"
         >
           <div className="bg-orange-500 p-8 rounded-[35px] text-white group-hover:scale-110 transition-transform shadow-lg">
-            <Newspaper size={60} />
+            <Newspaper size={70} />
           </div>
           <div>
             <h2 className="text-4xl font-black text-gray-900 mb-2 font-serif">Daily News</h2>
             <p className="text-xl text-gray-500 font-medium leading-relaxed">
-              Access the latest news with a simple, distraction-free reading mode.
+              Top stories with distraction-free AI deep dive summaries.
             </p>
           </div>
         </button>
@@ -139,39 +161,33 @@ const Home = () => {
           className="w-full bg-white p-10 rounded-[50px] shadow-xl border-2 border-gray-100 hover:border-red-400 transition-all flex flex-col items-center gap-6 text-center group border-b-[16px] border-red-100"
         >
           <div className="bg-red-400 p-8 rounded-[35px] text-white group-hover:scale-110 transition-transform shadow-lg">
-            <Pill size={60} />
+            <Pill size={70} />
           </div>
           <div>
             <h2 className="text-4xl font-black text-gray-900 mb-2 font-serif">My Medicines</h2>
             <p className="text-xl text-gray-500 font-medium leading-relaxed">
-              Organize your schedule and get automatic reminders.
+              Organize your schedule and get automatic friendly reminders.
             </p>
           </div>
         </button>
 
       </div>
 
-      {/* --- DASHBOARD FOOTER (PREFERENCES) --- */}
+      {/* --- DASHBOARD FOOTER (SETTINGS) --- */}
       <footer className="pt-12 flex flex-col items-center gap-8 border-t-2 border-dashed border-gray-200">
-        <div className="flex flex-wrap gap-4 justify-center">
-            <span className="bg-blue-50 text-mind-blue px-6 py-2 rounded-full font-bold text-lg">Era: {currentUser?.profile?.favoriteEra || '1960s'}</span>
-            <span className="bg-green-50 text-mind-green px-6 py-2 rounded-full font-bold text-lg">Career: {currentUser?.profile?.pastCareer || 'None set'}</span>
-        </div>
-        
-        {/* WORKING UPDATE DETAILS BUTTON */}
         <button 
           onClick={() => navigate("/onboarding")} 
-          className="flex items-center gap-3 bg-white px-10 py-5 rounded-[30px] font-black text-gray-600 hover:text-mind-blue border-2 border-gray-100 shadow-md hover:shadow-xl transition-all text-2xl active:scale-95 active:bg-blue-50"
+          className="flex items-center gap-3 bg-white px-10 py-5 rounded-[30px] font-black text-gray-600 hover:text-mind-blue border-2 border-gray-100 shadow-md hover:shadow-xl transition-all text-2xl active:scale-95"
         >
           <Settings size={32} />
-          Update My Details & Hobbies
+          Update My Details &amp; Hobbies
         </button>
       </footer>
     </div>
   );
 };
 
-// --- MAIN APP COMPONENT (STRUCTURE & ROUTES) ---
+// --- MAIN APP COMPONENT ---
 function App() {
   const { currentUser, loading } = useAuth();
 
@@ -184,7 +200,6 @@ function App() {
     }
   };
 
-  // Prevent white screen while Auth is loading
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-mind-bg">
@@ -207,7 +222,6 @@ function App() {
 
             {currentUser && (
               <div className="flex items-center gap-4 md:gap-8">
-                {/* Dashboard Profile Badge */}
                 <div className="hidden sm:flex flex-col items-end border-r-2 border-gray-100 pr-6 text-right leading-none">
                   <span className="text-2xl font-black text-gray-800 uppercase tracking-tighter">
                     {currentUser.profile?.firstName || currentUser.profile?.name || "Friend"}
@@ -215,7 +229,6 @@ function App() {
                   <span className="text-sm font-bold text-mind-green uppercase tracking-widest mt-1">System Secure</span>
                 </div>
                 
-                {/* Sign Out Button */}
                 <button 
                   onClick={handleSignOut}
                   className="flex items-center gap-2 bg-red-50 text-red-600 p-4 rounded-3xl font-black text-xl border-2 border-red-100 hover:bg-red-600 hover:text-white transition-all shadow-sm active:scale-90"
@@ -229,24 +242,24 @@ function App() {
           </div>
         </header>
 
-        {/* --- PAGE NAVIGATION AREA --- */}
+        {/* --- PAGE NAVIGATION --- */}
         <main className="flex-grow flex items-start justify-center overflow-x-hidden">
           <Routes>
-            {/* PUBLIC ACCESS */}
             <Route path="/signup" element={!currentUser ? <SignUp /> : <Navigate to="/" />} />
             <Route path="/login" element={!currentUser ? <Login /> : <Navigate to="/" />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
 
-            {/* PRIVATE/PROTECTED ACCESS */}
             {currentUser ? (
               <>
-                {/* Onboarding acts as both setup and settings */}
                 <Route path="/onboarding" element={<Onboarding />} />
-                
-                {/* Dashboard */}
                 <Route path="/" element={currentUser.profile?.setupComplete ? <Home /> : <Navigate to="/onboarding" />} />
                 
-                {/* All Functional Modules */}
+                {/* Games Hub & Games */}
+                <Route path="/games" element={currentUser.profile?.setupComplete ? <GameHub /> : <Navigate to="/onboarding" />} />
+                <Route path="/games/memory-match" element={currentUser.profile?.setupComplete ? <MemoryMatch /> : <Navigate to="/onboarding" />} />
+                <Route path="/games/snakes-and-ladders" element={currentUser.profile?.setupComplete ? <SnakesAndLadders /> : <Navigate to="/onboarding" />} />
+
+                {/* Other Modules */}
                 <Route path="/story" element={currentUser.profile?.setupComplete ? <StoryViewer /> : <Navigate to="/onboarding" />} />
                 <Route path="/exercises" element={currentUser.profile?.setupComplete ? <ExerciseLibrary /> : <Navigate to="/onboarding" />} />
                 <Route path="/exercise/:id" element={currentUser.profile?.setupComplete ? <ExerciseDetail /> : <Navigate to="/onboarding" />} />
@@ -256,7 +269,6 @@ function App() {
                 <Route path="/medications" element={currentUser.profile?.setupComplete ? <MedicationManager /> : <Navigate to="/onboarding" />} />
               </>
             ) : (
-              /* If no user, force them to join */
               <Route path="*" element={<Navigate to="/signup" />} />
             )}
           </Routes>
