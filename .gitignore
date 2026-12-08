@@ -23,9 +23,14 @@ dist-ssr
 *.sln
 *.sw?
 
-node_modules
+.firebase/
+node_modules/
 .env
-dist
+.env.local
+*serviceAccount*.json
+*firebase-adminsdk*.json
+dist/
+build/
 dist-ssr
 *.local
 .vscode
